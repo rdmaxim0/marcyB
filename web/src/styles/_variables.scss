@@ -1,23 +1,50 @@
-// Paleta Minimalista MarcyB. (Referência Oficial)
+// ============================================================================
+// DESIGN TOKENS MARCYB. — PALETA MINIMALISTA (VERDE FLORESTA & OLIVA)
+// ============================================================================
+
+// Tokens novos da referência minimalista
 $bg-page: #f4f3eb;           // Off-white quente de fundo
 $bg-card: #f8f7f2;           // Superfície dos cards
-$bg-hero: #182414;           // Verde floresta profundo (Hero e BottomNav)
-$bg-banner: #212e1b;         // Verde escuro do banner de regras (50% / WhatsApp / 15 min)
+$bg-hero: #182414;           // Verde floresta profundo (Hero, Header e BottomNav)
+$bg-banner: #212e1b;         // Verde escuro do banner de regras
+$olive-primary: #66723e;     // CTA principal e botão Entrar
+$olive-hover: #566133;       // Hover oliva
+$olive-muted: #525a4c;       // Textos secundários
+$status-open: #52c48c;       // Indicador "Estúdio Aberto"
+$text-dark: #182414;
+$text-light: #f4f3eb;
+$border-subtle: #e5e3d8;
 
-$olive-primary: #66723e;     // Botão CTA principal e botão Entrar
-$olive-hover: #566133;       // Hover dos botões oliva
-$olive-muted: #525a4c;       // Textos secundários e descrições
-$status-open: #52c48c;       // Bolinha verde de "Estúdio Aberto"
+// Tokens legados mantidos para compatibilidade total com todas as telas
+$color-black: #182414;
+$color-charcoal: #212e1b;
+$color-cream: #f4f3eb;
+$color-cream-soft: #f8f7f2;
+$color-sand: #e5e3d8;
 
-$text-dark: #182414;         // Títulos e textos principais
-$text-light: #f4f3eb;        // Textos sobre fundo verde escuro
-$border-subtle: #e5e3d8;     // Bordas sutis dos cards
+$color-crimson: #66723e;
+$color-crimson-dark: #566133;
+$color-crimson-glow: #52c48c;
+$color-crimson-bg: #e9ece0;
 
-// Tipografia
-$font-display: 'Syne', 'Archivo Black', sans-serif;
-$font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
+$color-olive: #66723e;
+$color-olive-dark: #424825;
+$color-olive-soft: #e6e8d5;
 
-// Raios e Sombras
+$color-muted: #525a4c;
+$color-white: #ffffff;
+
+// Fontes
+$font-display: 'Neue Power', 'Syne', sans-serif;
+$font-sans: 'Poppins', sans-serif;
+$font-body: 'Poppins', sans-serif;
+
+// Dimensões e Ritmo
+$app-max-width: 430px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-xl: 28px;
 $radius-hero: 34px;
 $radius-card: 22px;
 $radius-pill: 999px;

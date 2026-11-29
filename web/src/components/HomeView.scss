@@ -1,68 +1,41 @@
 @use '../styles/variables' as *;
 
 .home-view {
-  background-color: $bg-page;
-  min-height: 100vh;
-  padding-bottom: 110px;
+  display: flex;
+  flex-direction: column;
 }
 
 .hero-section {
+  margin: -20px -20px 0;
   background-color: $bg-hero;
   color: $text-light;
-  padding: 20px 20px 28px;
+  padding: 12px 20px 28px;
   border-bottom-left-radius: $radius-hero;
   border-bottom-right-radius: $radius-hero;
   position: relative;
   overflow: hidden;
 
-  // Marca d'água sutil orgânica no fundo
-  &::after {
-    content: '';
+  &__watermark {
     position: absolute;
-    right: -40px;
-    bottom: -40px;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    border: 24px solid rgba(102, 114, 62, 0.1);
+    right: -8px;
+    top: 22px;
+    width: 148px;
+    height: 148px;
+    opacity: 0.24;
     pointer-events: none;
-  }
-}
-
-.hero-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.hero-auth-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: rgba(102, 114, 62, 0.65);
-  color: $text-light;
-  border: none;
-  padding: 8px 16px;
-  border-radius: $radius-pill;
-  font-family: $font-body;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-
-  &:hover {
-    background-color: $olive-primary;
   }
 }
 
 .hero-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 16px;
   font-size: 12px;
   font-weight: 500;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-location {
@@ -87,6 +60,10 @@
     border-radius: 50%;
     background-color: $status-open;
   }
+
+  &--closed .status-dot {
+    background-color: #d97757;
+  }
 }
 
 .hero-title {
@@ -96,6 +73,8 @@
   font-weight: 800;
   margin: 0 0 18px;
   letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-tags {
@@ -104,6 +83,8 @@
   gap: 8px;
   margin-bottom: 24px;
   max-width: 85%;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-tag {
@@ -145,9 +126,8 @@
   }
 }
 
-// Banner de Regras
 .info-banner {
-  margin: 18px 16px 26px;
+  margin: 20px 0 26px;
   background-color: $bg-banner;
   color: $text-light;
   border-radius: 18px;
@@ -180,11 +160,6 @@
     height: 30px;
     background-color: rgba(244, 243, 235, 0.16);
   }
-}
-
-// Serviços em Destaque
-.featured-section {
-  padding: 0 16px;
 }
 
 .featured-header {

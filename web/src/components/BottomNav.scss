@@ -1,42 +1,52 @@
 @use '../styles/variables' as *;
 
-.bottom-nav {
+.glass-nav-wrapper {
   position: fixed;
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 420px;
-  background-color: $bg-hero;
-  border-radius: $radius-pill;
-  padding: 6px;
+  width: calc(100% - 28px);
+  max-width: 400px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.glass-nav {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
+  padding: 6px;
+  border-radius: $radius-pill;
+  background: $bg-hero;
   box-shadow: $shadow-nav;
-  z-index: 50;
 
   &__item {
     flex: 1;
+    min-height: 46px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    background: transparent;
+    padding: 6px 4px;
     border: none;
-    color: rgba(244, 243, 235, 0.85);
-    padding: 8px 6px;
     border-radius: $radius-pill;
-    font-family: $font-body;
-    font-size: 11px;
+    background: transparent;
+    color: rgba(244, 243, 235, 0.82);
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: $text-light;
+    }
 
     &--active {
       background-color: $bg-page;
       color: $bg-hero;
+      font-weight: 700;
     }
   }
 }

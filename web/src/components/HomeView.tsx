@@ -1,49 +1,52 @@
 import React from 'react';
-import { MapPin, ArrowRight, User as UserIcon } from 'lucide-react';
-import { Service, User } from '../types';
+import { MapPin, ArrowRight } from 'lucide-react';
+import { Service } from '../types';
+import { getNowMinutes } from '../utils/date';
 import { ServiceCard } from './ServiceCard';
-import { MarcyLogo } from './MarcyLogo';
 import './HomeView.scss';
 
 interface HomeViewProps {
   services: Service[];
-  user: User | null;
+  onGoToServices: () => void;
   onSelectService: (service: Service) => void;
-  onNavigateServices: () => void;
-  onNavigateAuth: () => void;
 }
 
 const STYLE_TAGS = ['NAGÔ', 'TWIST', 'BOX BRAIDS', 'FULANI', 'GYPSY'];
 
 export const HomeView: React.FC<HomeViewProps> = ({
   services,
-  user,
+  onGoToServices,
   onSelectService,
-  onNavigateServices,
-  onNavigateAuth,
 }) => {
-  const featuredServices = services.slice(0, 4);
+  const nowMinutes = getNowMinutes();
+  const isOpen = nowMinutes >= 8 * 60 && nowMinutes < 20 * 60;
+  const featuredServices =
+    services.length > 4 ? services.slice(-4).reverse() : services;
 
   return (
     <div className="home-view">
-      {/* HERO SECTION */}
       <section className="hero-section">
-        <header className="hero-header">
-          <MarcyLogo variant="light" />
-          <button type="button" className="hero-auth-btn" onClick={onNavigateAuth}>
-            <UserIcon size={15} />
-            <span>{user ? user.name.split(' ')[0] : 'Entrar'}</span>
-          </button>
-        </header>
+        <svg
+          className="hero-section__watermark"
+          viewBox="0 0 120 120"
+          aria-hidden="true"
+        >
+          <circle cx="22" cy="86" r="12" fill="#66723e" />
+          <path d="M34 18 L52 18 L66 64 L50 68 Z" fill="#66723e" />
+          <path
+            d="M84 18 L102 18 C92 52, 80 86, 60 98 C50 102, 42 100, 42 86 C54 84, 62 76, 68 62 Z"
+            fill="#66723e"
+          />
+        </svg>
 
         <div className="hero-meta">
           <span className="hero-location">
             <MapPin size={14} />
             Campo Grande • RJ
           </span>
-          <span className="hero-status">
+          <span className={`hero-status ${isOpen ? 'hero-status--open' : 'hero-status--closed'}`}>
             <span className="status-dot" />
-            Estúdio Aberto
+            {isOpen ? 'Estúdio Aberto' : 'Fechado • 08h às 20h'}
           </span>
         </div>
 
@@ -60,14 +63,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </div>
 
-        <button type="button" className="hero-cta" onClick={onNavigateServices}>
+        <button type="button" className="hero-cta" onClick={onGoToServices}>
           <span>Escolher Trança &amp; Horário</span>
           <ArrowRight size={20} />
         </button>
       </section>
 
-      {/* BANNER DE REGRAS (50% | WhatsApp | 15 min) */}
-      <section className="info-banner">
+      <section className="info-banner" aria-label="Regras do estúdio">
         <div className="info-banner__item">
           <strong>50%</strong>
           <span>Sinal Reserva</span>
@@ -84,7 +86,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* SERVIÇOS EM DESTAQUE */}
       <section className="featured-section">
         <div className="featured-header">
           <h2>
@@ -92,7 +93,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <br />
             Destaque
           </h2>
-          <button type="button" className="view-all-btn" onClick={onNavigateServices}>
+          <button type="button" className="view-all-btn" onClick={onGoToServices}>
             <span>
               Ver todos <ArrowRight size={15} />
             </span>
@@ -105,7 +106,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <ServiceCard
               key={service.id}
               service={service}
-              onReserve={() => onSelectService(service)}
+              actionLabel="Reservar"
+              onSelect={onSelectService}
             />
           ))}
         </div>
