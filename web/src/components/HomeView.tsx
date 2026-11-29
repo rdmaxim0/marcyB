@@ -1,100 +1,111 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Service } from '../types';
-// Hora atual no fuso de Brasília (helper src/utils/date.ts)
-import { getNowMinutes } from '../utils/date';
-// NOVO: card único de serviço, o mesmo usado na lista de Serviços
+import { MapPin, ArrowRight, User as UserIcon } from 'lucide-react';
+import { Service, User } from '../types';
 import { ServiceCard } from './ServiceCard';
+import { MarcyLogo } from './MarcyLogo';
 import './HomeView.scss';
 
 interface HomeViewProps {
   services: Service[];
-  onGoToServices: () => void;
+  user: User | null;
   onSelectService: (service: Service) => void;
+  onNavigateServices: () => void;
+  onNavigateAuth: () => void;
 }
+
+const STYLE_TAGS = ['NAGÔ', 'TWIST', 'BOX BRAIDS', 'FULANI', 'GYPSY'];
 
 export const HomeView: React.FC<HomeViewProps> = ({
   services,
-  onGoToServices,
+  user,
   onSelectService,
+  onNavigateServices,
+  onNavigateAuth,
 }) => {
-  // Usa a hora de Brasília (antes usava a hora do navegador, que muda conforme o fuso do aparelho)
-  const nowMinutes = getNowMinutes();
-  const isOpen = nowMinutes >= 8 * 60 && nowMinutes < 20 * 60;
+  const featuredServices = services.slice(0, 4);
 
   return (
     <div className="home-view">
-      <section className="hero-editorial">
-        {/* Marca d'água oficial .y com cor injetada diretamente no SVG para burlar o cache */}
-        <svg
-          className="hero-editorial__watermark"
-          viewBox="0 0 120 120"
-          aria-hidden="true"
-        >
-          <circle cx="22" cy="86" r="12" fill="#5b6236" />
-          <path d="M34 18 L52 18 L66 64 L50 68 Z" fill="#5b6236" />
-          <path d="M84 18 L102 18 C92 52, 80 86, 60 98 C50 102, 42 100, 42 86 C54 84, 62 76, 68 62 Z" fill="#5b6236" />
-        </svg>
+      {/* HERO SECTION */}
+      <section className="hero-section">
+        <header className="hero-header">
+          <MarcyLogo variant="light" />
+          <button type="button" className="hero-auth-btn" onClick={onNavigateAuth}>
+            <UserIcon size={15} />
+            <span>{user ? user.name.split(' ')[0] : 'Entrar'}</span>
+          </button>
+        </header>
 
-        <div className="hero-editorial__top">
-          <span className="hero-editorial__location">Campo Grande • RJ</span>
-          <div className={`status-pill ${isOpen ? 'status-pill--open' : 'status-pill--closed'}`}>
-            <span className="status-pill__dot" />
-            <span>{isOpen ? 'Estúdio Aberto' : 'Fechado • 08h às 20h'}</span>
-          </div>
+        <div className="hero-meta">
+          <span className="hero-location">
+            <MapPin size={14} />
+            Campo Grande • RJ
+          </span>
+          <span className="hero-status">
+            <span className="status-dot" />
+            Estúdio Aberto
+          </span>
         </div>
 
-        <h1>A rua escuta e a preta fala.</h1>
+        <h1 className="hero-title">
+          A rua escuta
+          <br />e a preta fala.
+        </h1>
 
-        <blockquote className="hero-editorial__manifesto">
-          “Eu não jogo palavras ao vento, tudo tem um intuito, uma caminhada. Quando me ouve, cê escuta rap.”
-        </blockquote>
-
-        <div className="hero-editorial__idv-tags">
-          <span className="tag-olive">NAGÔ</span>
-          <span>TWIST</span>
-          <span>BOX BRAIDS</span>
-          <span>FULANI</span>
-          <span>GYPSY</span>
+        <div className="hero-tags">
+          {STYLE_TAGS.map((tag) => (
+            <span key={tag} className="hero-tag">
+              {tag}
+            </span>
+          ))}
         </div>
 
-        <button type="button" className="hero-editorial__cta" onClick={onGoToServices}>
-          <span>Escolher Trança & Horário</span>
-          <ArrowRight size={18} />
+        <button type="button" className="hero-cta" onClick={onNavigateServices}>
+          <span>Escolher Trança &amp; Horário</span>
+          <ArrowRight size={20} />
         </button>
       </section>
 
-      <section className="studio-metrics" aria-label="Regras do estúdio">
-        <div className="studio-metrics__item">
+      {/* BANNER DE REGRAS (50% | WhatsApp | 15 min) */}
+      <section className="info-banner">
+        <div className="info-banner__item">
           <strong>50%</strong>
           <span>Sinal Reserva</span>
         </div>
-        <div className="studio-metrics__item">
-          <strong>R$ 40</strong>
-          <span>Blowout</span>
+        <div className="info-banner__divider" />
+        <div className="info-banner__item">
+          <strong>WhatsApp</strong>
+          <span>Orçamentos</span>
         </div>
-        <div className="studio-metrics__item">
+        <div className="info-banner__divider" />
+        <div className="info-banner__item">
           <strong>15 min</strong>
           <span>Tolerância</span>
         </div>
       </section>
 
-      <section>
-        <div className="home-view__section-header">
-          <h2>Serviços em Destaque</h2>
-          <button type="button" onClick={onGoToServices}>
-            Ver todos ({services.length})
+      {/* SERVIÇOS EM DESTAQUE */}
+      <section className="featured-section">
+        <div className="featured-header">
+          <h2>
+            Serviços em
+            <br />
+            Destaque
+          </h2>
+          <button type="button" className="view-all-btn" onClick={onNavigateServices}>
+            <span>
+              Ver todos <ArrowRight size={15} />
+            </span>
+            <strong>({services.length})</strong>
           </button>
         </div>
 
-        <div className="services-list">
-          {services.slice(7, 11).reverse().map((service) => (
-            // ALTERADO: o card inteiro agora vem do componente ServiceCard
+        <div className="featured-list">
+          {featuredServices.map((service) => (
             <ServiceCard
               key={service.id}
               service={service}
-              actionLabel="Reservar"
-              onSelect={onSelectService}
+              onReserve={() => onSelectService(service)}
             />
           ))}
         </div>

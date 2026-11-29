@@ -1,195 +1,235 @@
 @use '../styles/variables' as *;
 
 .home-view {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  &__section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 12px;
-
-    h2 {
-      font-size: 20px;
-      color: $color-black;
-    }
-
-    button {
-      background: transparent;
-      border: none;
-      color: $color-crimson;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  }
+  background-color: $bg-page;
+  min-height: 100vh;
+  padding-bottom: 110px;
 }
 
-.hero-editorial {
-  background-color: $color-black;
-  color: $color-cream;
-  border-radius: $radius-lg;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.hero-section {
+  background-color: $bg-hero;
+  color: $text-light;
+  padding: 20px 20px 28px;
+  border-bottom-left-radius: $radius-hero;
+  border-bottom-right-radius: $radius-hero;
   position: relative;
   overflow: hidden;
-  border-bottom: 4px solid $color-crimson;
 
-  // Marca d'água vetorial do .y no fundo do Hero (Cor Verde Oliva aplicada diretamente aqui)
-  &__watermark {
+  // Marca d'água sutil orgânica no fundo
+  &::after {
+    content: '';
     position: absolute;
-    right: -18px;
-    bottom: -24px;
-    width: 170px;
-    height: 170px;
-    opacity: 0.15;
+    right: -40px;
+    bottom: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 24px solid rgba(102, 114, 62, 0.1);
     pointer-events: none;
-
-    path, circle {
-      fill: $color-olive !important;
-    }
-  }
-
-  &__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  &__location {
-    font-size: 11px;
-    font-weight: 600;
-    color: $color-sand;
-    letter-spacing: 0.02em;
-  }
-
-  h1 {
-    font-size: 28px;
-    line-height: 1.04;
-    color: $color-cream;
-    max-width: 16ch;
-  }
-
-  &__manifesto {
-    font-size: 13px;
-    color: $color-cream;
-    opacity: 0.9;
-    line-height: 1.5;
-    padding-left: 12px;
-    border-left: 3px solid $color-crimson;
-  }
-
-  &__idv-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    padding-top: 2px;
-
-    span {
-      font-family: $font-display;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background-color: rgba(246, 243, 221, 0.08);
-      color: $color-cream;
-    }
-
-    .tag-olive {
-      background-color: $color-olive;
-      color: $color-cream;
-    }
-  }
-
-  &__cta {
-    margin-top: 4px;
-    min-height: 48px;
-    padding: 14px 18px;
-    border-radius: $radius-md;
-    border: none;
-    background-color: $color-crimson;
-    color: $color-cream;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: transform 0.15s ease, background-color 0.2s ease;
-
-    &:hover {
-      background-color: $color-crimson-dark;
-      transform: translateY(-1px);
-    }
   }
 }
 
-.status-pill {
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.hero-auth-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 99px;
+  background-color: rgba(102, 114, 62, 0.65);
+  color: $text-light;
+  border: none;
+  padding: 8px 16px;
+  border-radius: $radius-pill;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 
-  &__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-  }
-
-  &--open {
-    background-color: $color-olive;
-    color: $color-cream;
-
-    .status-pill__dot {
-      background-color: #a7f3d0;
-    }
-  }
-
-  &--closed {
-    background-color: $color-crimson-dark;
-    color: $color-cream;
-
-    .status-pill__dot {
-      background-color: #fca5a5;
-    }
+  &:hover {
+    background-color: $olive-primary;
   }
 }
 
-.studio-metrics {
-  background-color: $color-crimson-dark;
-  color: $color-cream;
-  border-radius: $radius-lg;
-  padding: 16px 14px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: $text-light;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: $radius-pill;
+  font-size: 12px;
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: $status-open;
+  }
+}
+
+.hero-title {
+  font-family: $font-display;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin: 0 0 18px;
+  letter-spacing: -0.02em;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  text-align: center;
+  margin-bottom: 24px;
+  max-width: 85%;
+}
+
+.hero-tag {
+  font-family: $font-display;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: $text-light;
+  border: 1px solid rgba(102, 114, 62, 0.7);
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.hero-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $olive-primary;
+  color: $text-light;
+  border: none;
+  padding: 16px 22px;
+  border-radius: $radius-pill;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: $olive-hover;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+// Banner de Regras
+.info-banner {
+  margin: 18px 16px 26px;
+  background-color: $bg-banner;
+  color: $text-light;
+  border-radius: 18px;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
   &__item {
+    flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 2px;
 
     strong {
-      font-size: 16px;
-      color: $color-cream;
-      font-family: $font-display;
-      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
     }
 
     span {
       font-size: 11px;
-      color: rgba(246, 243, 221, 0.82);
+      color: rgba(244, 243, 235, 0.78);
     }
   }
+
+  &__divider {
+    width: 1px;
+    height: 30px;
+    background-color: rgba(244, 243, 235, 0.16);
+  }
+}
+
+// Serviços em Destaque
+.featured-section {
+  padding: 0 16px;
+}
+
+.featured-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 21px;
+    line-height: 1.12;
+    font-weight: 800;
+    color: $text-dark;
+    margin: 0;
+  }
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: $olive-muted;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 600;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  strong {
+    color: $text-dark;
+    font-size: 13px;
+  }
+}
+
+.featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }

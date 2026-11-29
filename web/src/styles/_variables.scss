@@ -1,36 +1,24 @@
-// ============================================================================
-// DESIGN TOKENS MARCYB. — EDITORIAL CRIMSON & IDV OFICIAL
-// ============================================================================
+// Paleta Minimalista MarcyB. (Referência Oficial)
+$bg-page: #f4f3eb;           // Off-white quente de fundo
+$bg-card: #f8f7f2;           // Superfície dos cards
+$bg-hero: #182414;           // Verde floresta profundo (Hero e BottomNav)
+$bg-banner: #212e1b;         // Verde escuro do banner de regras (50% / WhatsApp / 15 min)
 
-// 1. Base IDV (Extraída do PDF MARCY BRAIDS)
-$color-black: #0f0e0c;        // Preto ébano profundo do logo .y
-$color-charcoal: #181514;     // Superfície escura com subtom quente
-$color-cream: #f6f3dd;        // Creme marfim oficial do manual da marca
-$color-cream-soft: #fcfaf0;   // Superfície elevada clara
-$color-sand: #e5dec3;         // Tom de degrau de superfície (sem linhas duras)
+$olive-primary: #66723e;     // Botão CTA principal e botão Entrar
+$olive-hover: #566133;       // Hover dos botões oliva
+$olive-muted: #525a4c;       // Textos secundários e descrições
+$status-open: #52c48c;       // Bolinha verde de "Estúdio Aberto"
 
-// 2. Tons de Vermelho (Destaque Feminino, Urbano e Poderoso)
-$color-crimson: #9e1b20;      // Vermelho Carmim principal (CTAs, Destaques, Ponto MarcyB.)
-$color-crimson-dark: #6b0f14; // Rubi profundo / Vinho (Hover e superfícies de impacto)
-$color-crimson-glow: #c8232c; // Vermelho vivo para indicadores ativos
-$color-crimson-bg: #f9e6e6;   // Fundo rosado/rubi suave para alertas e regras
+$text-dark: #182414;         // Títulos e textos principais
+$text-light: #f4f3eb;        // Textos sobre fundo verde escuro
+$border-subtle: #e5e3d8;     // Bordas sutis dos cards
 
-// 3. Verde Oliva Oficial da IDV ("Aa" do PDF)
-$color-olive: #5b6236;        // Oliva identidade (selos secundários, status confirmado)
-$color-olive-dark: #424825;   // Oliva escuro
-$color-olive-soft: #e6e8d5;   // Fundo oliva claro
+// Tipografia
+$font-display: 'Syne', 'Archivo Black', sans-serif;
+$font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
 
-// 4. Tipografia e Neutros
-$color-muted: #655f56;        // Texto de apoio com contraste acessível (> 4.5:1)
-$color-white: #ffffff;
-
-// 5. Fontes (Neue Power Ultra fallback Syne + Poppins da IDV)
-$font-display: 'Neue Power', 'Syne', sans-serif;
-$font-sans: 'Poppins', sans-serif;
-
-// 6. Dimensões e Ritmo
-$app-max-width: 430px;
-$radius-sm: 8px;
-$radius-md: 14px;
-$radius-lg: 20px;
-$radius-xl: 28px;
+// Raios e Sombras
+$radius-hero: 34px;
+$radius-card: 22px;
+$radius-pill: 999px;
+$shadow-nav: 0 12px 32px rgba(24, 36, 20, 0.28);
