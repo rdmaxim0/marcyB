@@ -26,7 +26,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="home-view">
       <section className="hero-section">
-       <img
+        <img
           src="/logoHomeView.png"
           alt=""
           aria-hidden="true"
@@ -63,49 +63,53 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </section>
 
-      <section className="info-banner" aria-label="Regras do estúdio">
-        <div className="info-banner__item">
-          <strong>50%</strong>
-          <span>Sinal Reserva</span>
-        </div>
-        <div className="info-banner__divider" />
-        <div className="info-banner__item">
-          <strong>WhatsApp</strong>
-          <span>Orçamentos</span>
-        </div>
-        <div className="info-banner__divider" />
-        <div className="info-banner__item">
-          <strong>15 min</strong>
-          <span>Tolerância</span>
-        </div>
-      </section>
+      <div className="home-surface-wrap">
+        <div className="home-surface">
+          <section className="info-banner" aria-label="Regras do estúdio">
+            <div className="info-banner__item">
+              <strong>50%</strong>
+              <span>Sinal Reserva</span>
+            </div>
+            <div className="info-banner__divider" />
+            <div className="info-banner__item">
+              <strong>WhatsApp</strong>
+              <span>Orçamentos</span>
+            </div>
+            <div className="info-banner__divider" />
+            <div className="info-banner__item">
+              <strong>15 min</strong>
+              <span>Tolerância</span>
+            </div>
+          </section>
 
-      <section className="featured-section">
-        <div className="featured-header">
-          <h2>
-            Serviços em
-            <br />
-            Destaque
-          </h2>
-          <button type="button" className="view-all-btn" onClick={onGoToServices}>
-            <span>
-              Ver todos <ArrowRight size={15} />
-            </span>
-            <strong>({services.length})</strong>
-          </button>
-        </div>
+          <section className="featured-section">
+            <div className="featured-header">
+              <h2>
+                Serviços em
+                <br />
+                Destaque
+              </h2>
+              <button type="button" className="view-all-btn" onClick={onGoToServices}>
+                <span>
+                  Ver todos <ArrowRight size={15} />
+                </span>
+                <strong>({services.length})</strong>
+              </button>
+            </div>
 
-        <div className="featured-list">
-          {featuredServices.map((service) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              actionLabel="Reservar"
-              onSelect={onSelectService}
-            />
-          ))}
+            <div className="featured-list">
+              {featuredServices.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  actionLabel="Reservar"
+                  onSelect={onSelectService}
+                />
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

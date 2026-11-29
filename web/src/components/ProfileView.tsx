@@ -68,7 +68,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           {user.role === 'ADMIN' && (
             <button type="button" className="profile-card__admin-btn" onClick={onOpenAdmin}>
               <ShieldCheck size={16} />
-              <span>Acessar Painel CRUD Admin</span>
+              <span>Acessar Painel Admin</span>
             </button>
           )}
 
