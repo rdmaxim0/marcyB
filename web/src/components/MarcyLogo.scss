@@ -7,7 +7,7 @@
   user-select: none;
 
   .letterB {
-    padding-left: 5px;
+    padding-left: 3px;
   }
 
   &__badge {
@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border: 1.5px solid rgba(246, 243, 221, 0.22);
+    border: 1.5px solid rgba(244, 243, 235, 0.22);
   }
 
   &__wordmark {
@@ -24,9 +24,9 @@
     align-items: baseline;
     font-family: $font-display;
     font-weight: 800;
-    font-size: 22px;
+    font-size: 24px;
     letter-spacing: -0.04em;
-    color: $color-cream;
+    color: $text-light;
   }
 
   &__inline-y {
@@ -36,6 +36,6 @@
   }
 
   &__dot {
-    color: $color-crimson-glow;
+    color: $text-light;
   }
 }
