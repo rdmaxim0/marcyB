@@ -19,14 +19,16 @@
   position: relative;
   overflow: hidden;
 
-  &__watermark {
+ &__watermark {
     position: absolute;
     right: 6px;
-    top: 34px;
-    width: 152px;
-    height: 152px;
-    opacity: 0.85;
+    top: 30px;
+    width: 156px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
     pointer-events: none;
+    user-select: none;
   }
 }
 
