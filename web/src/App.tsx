@@ -112,7 +112,7 @@ export function App() {
       <Toaster position="top-center" richColors />
 
       <div className="app-shell">
-        <header className="app-header">
+        <header className={`app-header ${activeTab === 'home' ? 'app-header--home' : ''}`}>
           <MarcyLogo size={36} variant="crimson" />
           <button
             type="button"

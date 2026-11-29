@@ -40,6 +40,11 @@
   top: 0;
   z-index: 20;
 
+  &--home {
+    position: relative;
+    background-color: transparent;
+  }
+
   &__user-btn {
     min-height: 36px;
     display: inline-flex;

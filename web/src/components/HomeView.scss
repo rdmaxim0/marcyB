@@ -6,7 +6,8 @@
 }
 
 .hero-section {
-  margin: -20px -20px 0;
+  margin: -82px -20px 0;
+  padding: 86px 20px 30px;
   background-color: $bg-hero;
   background-image:
     // Espiral superior esquerda
@@ -22,7 +23,6 @@
     radial-gradient(circle at 96% 88%, transparent 66px, rgba(102, 114, 62, 0.09) 67px, rgba(102, 114, 62, 0.09) 72px, transparent 73px),
     radial-gradient(circle at 96% 88%, transparent 88px, rgba(102, 114, 62, 0.06) 89px, rgba(102, 114, 62, 0.06) 94px, transparent 95px);
   color: $text-light;
-  padding: 12px 20px 30px;
   border-bottom-left-radius: 36px;
   border-bottom-right-radius: 0;
   position: relative;
@@ -56,7 +56,7 @@
 .hero-meta {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 16px;
